@@ -1,3 +1,46 @@
 [gd_scene format=3 uid="uid://c56xdu3utn0nf"]
 
+[ext_resource type="Script" uid="uid://bbm23ytuppxn4" path="res://Scripts/player.gd" id="1_bo1nx"]
+[ext_resource type="Script" uid="uid://cjvv6ing52syn" path="res://Scripts/InputComponent.gd" id="2_8gbba"]
+[ext_resource type="Script" uid="uid://7n17nmhwovdt" path="res://Scripts/MovementComponent.gd" id="3_8gbba"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7u77a"]
+size = Vector3(2052.5771, 31.684074, 2052.7173)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jjgbg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bo1nx"]
+
 [node name="main" type="Node3D" unique_id=583893813]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1660239712]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1409803089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.492, -16.009022, -0.61)
+shape = SubResource("BoxShape3D_7u77a")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1281352741]
+script = ExtResource("1_bo1nx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1834832386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_jjgbg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1288565137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_bo1nx")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=1987356615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.545928, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=1395542223]
+fov = 90.0
+near = 0.001
+
+[node name="InputComponent" type="Node" parent="Player" unique_id=1090189083]
+script = ExtResource("2_8gbba")
+metadata/_custom_type_script = "uid://cjvv6ing52syn"
+
+[node name="MovementComponent" type="Node" parent="Player" unique_id=2112316145]
+script = ExtResource("3_8gbba")
+metadata/_custom_type_script = "uid://7n17nmhwovdt"
